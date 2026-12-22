@@ -130,6 +130,74 @@
       </div>
     </section>
 
+    <!-- Weight View -->
+    <section id="view-weight" class="view">
+      <div class="section-header">
+        <span class="section-title">Weight</span>
+        <span class="section-count" id="weight-count">0 entries</span>
+      </div>
+      <div class="weight-status">
+        <div class="weight-big" id="weight-status">No data yet</div>
+        <div class="weight-rate" id="weight-rate">Log a few weights to see your trend</div>
+      </div>
+      <div class="weight-to-green" id="weight-to-green"></div>
+      <form id="weight-form" class="weight-form">
+        <input
+          type="number"
+          id="weight-value"
+          placeholder="Weight"
+          min="0"
+          step="0.1"
+          required
+        />
+        <select id="weight-unit">
+          <option value="lbs">lbs</option>
+          <option value="kg">kg</option>
+        </select>
+        <input
+          type="date"
+          id="weight-date"
+          required
+        />
+        <div class="row-inputs">
+          <input type="number" id="weight-height" placeholder="Height (cm/in)" step="0.1" />
+          <input type="number" id="weight-work-days" placeholder="Work days/wk" min="0" step="1" />
+          <input type="number" id="weight-work-hours" placeholder="Work hrs/wk" min="0" step="1" />
+        </div>
+        <button type="submit" class="add-btn">Log weight</button>
+      </form>
+      <svg id="weight-curve" class="weight-curve"></svg>
+      <ul id="weight-list" class="weight-list"></ul>
+    </section>
+
+    <!-- Weight Settings View -->
+    <section id="view-weight-settings" class="view">
+      <div class="settings-card">
+        <div class="section-header">
+          <span class="section-title">Weight settings</span>
+        </div>
+        <div class="settings-list">
+          <div class="settings-item">
+            <span class="settings-label">Goal weight</span>
+            <input type="number" id="weight-goal" placeholder="Goal weight" min="0" step="0.1" />
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">Unit</span>
+            <select id="weight-unit-setting">
+              <option value="lbs">lbs</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+          <div class="settings-item">
+            <button type="button" class="add-btn" id="save-weight-goal">Save</button>
+          </div>
+          <div class="settings-item">
+            <button type="button" class="add-btn" id="reset-weight" style="background:#ff3b30;">Reset weight data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <nav class="tab-bar">
       <a class="tab active" data-view="view-today">
         <span class="tab-icon">⚡</span>
@@ -142,6 +210,14 @@
       <a class="tab" data-view="view-settings">
         <span class="tab-icon">⚙️</span>
         <span class="tab-label">Settings</span>
+      </a>
+      <a class="tab" data-view="view-weight">
+        <span class="tab-icon">⚖️</span>
+        <span class="tab-label">Weight</span>
+      </a>
+      <a class="tab" data-view="view-weight-settings">
+        <span class="tab-icon">⚖️</span>
+        <span class="tab-label">Weight settings</span>
       </a>
     </nav>
   </div>

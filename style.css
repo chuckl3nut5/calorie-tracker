@@ -397,6 +397,107 @@ html, body {
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* ---------- Weight view ---------- */
+
+.weight-status {
+  padding: 16px;
+  text-align: center;
+}
+
+.weight-big {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.weight-rate {
+  font-size: 14px;
+  color: #8e8e93;
+  margin-top: 4px;
+}
+
+.weight-to-green {
+  font-size: 14px;
+  font-weight: 500;
+  color: #34c759;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.weight-form {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.weight-curve {
+  display: block;
+  margin: 16px auto;
+  max-width: 100%;
+}
+
+.weight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weight-item {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: saturate(180%) blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.weight-info {
+  flex: 1;
+}
+
+.weight-value {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+.weight-meta {
+  font-size: 12px;
+  color: #8e8e93;
+  margin-top: 2px;
+}
+
+.delete-weight {
+  background: transparent;
+  border: none;
+  color: #ff3b30;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.delete-weight:active {
+  color: #c00;
+}
+
+.weight-list .empty {
+  font-size: 14px;
+  color: #8e8e93;
+  text-align: center;
+  padding: 24px 0;
+}
+
 /* ---------- History ---------- */
 
 .history-date {
