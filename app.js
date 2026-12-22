@@ -17,6 +17,33 @@ let mealPresets = JSON.parse(localStorage.getItem("mealPresets")) || {};
 
 // ---------- Weight tracking ----------
 
+function parseHeight(str) {
+  if (!str) return null;
+  const s = str.trim();
+  if (!isNaN(s) && s !== "") return Number(s);
+  // Parse feet'inches" or feet'inches
+  const ftInMatch = s.match(/^(\d+)'(\d+)"?$/) || s.match(/^(\d+)\s*ft\s*(\d+)?\s*in?$/i);
+  if (ftInMatch) {
+    const feet = parseInt(ftInMatch[1]);
+    const inches = ftInMatch[2] ? parseInt(ftInMatch[2]) : 0;
+    return (feet * 12) + inches;
+  }
+  // Try simple 6'1 format
+  const simpleMatch = s.match(/^(\d+)'(\d+)$/);
+  if (simpleMatch) {
+    return (parseInt(simpleMatch[1]) * 12) + parseInt(simpleMatch[2]);
+  }
+  return Number(s) || null;
+}
+
+function formatHeight(val, unit) {
+  if (val === null || val === undefined) return "";
+  if (unit === "kg") return val.toFixed(1) + " cm";
+  const feet = Math.floor(val / 12);
+  const inches = Math.round(val % 12);
+  return `${feet}'${inches}"`;
+}
+
 const weightForm = document.getElementById("weight-form");
 const weightList = document.getElementById("weight-list");
 const weightStatusEl = document.getElementById("weight-status");
@@ -64,12 +91,12 @@ function deleteMeal(id) {
   save();
 }
 
-function saveWeightEntry(weight, date, height, workDays, workHours) {
+function saveWeightEntry(weight, date, heightRaw, workDays, workHours) {
   weightEntries.unshift({
     id: Date.now(),
     date,
     weight: Number(weight),
-    height: height ? Number(height) : null,
+    height: parseHeight(heightRaw),
     workDays: workDays ? Number(workDays) : null,
     workHours: workHours ? Number(workHours) : null,
     unit: weightUnit,
@@ -185,7 +212,7 @@ function renderWeight() {
       const li = document.createElement("li");
       li.className = "weight-item";
       const w = entryDisplayWeight(e).toFixed(1);
-      const h = e.height ? ` · ${e.height.toFixed(1)}${(e.unit || "lbs") === "kg" ? " cm" : " in"}` : "";
+      const h = e.height ? ` · ${formatHeight(e.height, e.unit || "lbs")}` : "";
       const work = e.workDays && e.workHours ? ` · ${e.workDays}d/${e.workHours}h` : "";
       li.innerHTML = `
         <div class="weight-info">

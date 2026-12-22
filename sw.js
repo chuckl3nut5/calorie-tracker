@@ -1,4 +1,4 @@
-const CACHE_NAME = "calorie-tracker-v3";
+const CACHE_NAME = "calorie-tracker-v6";
 const ASSETS = [
   "./",
   "./index.html",
