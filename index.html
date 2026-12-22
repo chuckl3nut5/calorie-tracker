@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calories" />
+  <meta name="description" content="Simple calorie and protein tracker" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Calories</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ios-app">
+    <header class="nav-bar">
+      <div class="nav-title">Calories</div>
+    </header>
+
+    <section class="rings">
+      <div class="ring-card">
+        <div class="ring" id="calories-ring">
+          <svg class="ring-svg">
+            <circle class="ring-track" cx="88" cy="88" r="70" />
+            <circle class="ring-progress" id="calories-progress" cx="88" cy="88" r="70" />
+          </svg>
+          <div class="ring-label">
+            <div class="ring-value" id="ring-calories">0</div>
+            <div class="ring-unit">calories</div>
+          </div>
+        </div>
+        <div class="ring" id="protein-ring">
+          <svg class="ring-svg">
+            <circle class="ring-track" cx="88" cy="88" r="70" />
+            <circle class="ring-progress" id="protein-progress" cx="88" cy="88" r="70" />
+          </svg>
+          <div class="ring-label">
+            <div class="ring-value" id="ring-protein">0g</div>
+            <div class="ring-unit">protein</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="meals">
+      <div class="section-header">
+        <span class="section-title">Meals</span>
+        <span class="section-count" id="meals-count">0 meals</span>
+      </div>
+      <ul id="meals-list" class="meals-list"></ul>
+    </section>
+
+    <section class="add-card">
+      <form id="meal-form" class="add-form">
+        <input
+          type="text"
+          id="meal-name"
+          placeholder="Meal name"
+          required
+        />
+        <div class="row-inputs">
+          <input
+            type="number"
+            id="meal-calories"
+            placeholder="Calories"
+            min="0"
+            required
+          />
+          <input
+            type="number"
+            id="meal-protein"
+            placeholder="Protein (g)"
+            min="0"
+            step="0.1"
+            required
+          />
+        </div>
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+    </section>
+
+    <nav class="tab-bar">
+      <a class="tab active" href="#">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Today</span>
+      </a>
+      <a class="tab" href="#">
+        <span class="tab-icon">📊</span>
+        <span class="tab-label">History</span>
+      </a>
+      <a class="tab" href="#">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-label">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
