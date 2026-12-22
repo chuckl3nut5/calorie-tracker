@@ -17,81 +17,123 @@
 <body>
   <div class="ios-app">
     <header class="nav-bar">
-      <div class="nav-title">Calories</div>
+      <div class="nav-title" id="nav-title">Calories</div>
     </header>
 
-    <section class="rings">
-      <div class="ring-card">
-        <div class="ring" id="calories-ring">
-          <svg class="ring-svg" viewBox="0 0 140 140">
-            <circle class="ring-track" cx="70" cy="70" r="56" />
-            <circle class="ring-progress" id="calories-progress" cx="70" cy="70" r="56" />
-          </svg>
-          <div class="ring-label">
-            <div class="ring-value" id="ring-calories">0</div>
-            <div class="ring-unit">calories</div>
+    <!-- Today View -->
+    <section id="view-today" class="view active">
+      <section class="rings">
+        <div class="ring-card">
+          <div class="ring" id="calories-ring">
+            <svg class="ring-svg" viewBox="0 0 140 140">
+              <circle class="ring-track" cx="70" cy="70" r="56" />
+              <circle class="ring-progress" id="calories-progress" cx="70" cy="70" r="56" />
+            </svg>
+            <div class="ring-label">
+              <div class="ring-value" id="ring-calories">0</div>
+              <div class="ring-unit">calories</div>
+            </div>
+          </div>
+          <div class="ring" id="protein-ring">
+            <svg class="ring-svg" viewBox="0 0 140 140">
+              <circle class="ring-track" cx="70" cy="70" r="56" />
+              <circle class="ring-progress" id="protein-progress" cx="70" cy="70" r="56" />
+            </svg>
+            <div class="ring-label">
+              <div class="ring-value" id="ring-protein">0g</div>
+              <div class="ring-unit">protein</div>
+            </div>
           </div>
         </div>
-        <div class="ring" id="protein-ring">
-          <svg class="ring-svg" viewBox="0 0 140 140">
-            <circle class="ring-track" cx="70" cy="70" r="56" />
-            <circle class="ring-progress" id="protein-progress" cx="70" cy="70" r="56" />
-          </svg>
-          <div class="ring-label">
-            <div class="ring-value" id="ring-protein">0g</div>
-            <div class="ring-unit">protein</div>
-          </div>
+      </section>
+
+      <section class="meals">
+        <div class="section-header">
+          <span class="section-title">Meals</span>
+          <span class="section-count" id="meals-count">0 meals</span>
         </div>
-      </div>
+        <ul id="meals-list" class="meals-list"></ul>
+      </section>
+
+      <section class="add-card">
+        <form id="meal-form" class="add-form">
+          <input
+            type="text"
+            id="meal-name"
+            placeholder="Meal name"
+            required
+          />
+          <div class="row-inputs">
+            <input
+              type="number"
+              id="meal-calories"
+              placeholder="Calories"
+              min="0"
+              required
+            />
+            <input
+              type="number"
+              id="meal-protein"
+              placeholder="Protein (g)"
+              min="0"
+              step="0.1"
+              required
+            />
+            <select id="meal-category">
+              <option value="Snack">Snack</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+            </select>
+          </div>
+          <button type="submit" class="add-btn">Add</button>
+        </form>
+      </section>
     </section>
 
-    <section class="meals">
+    <!-- History View -->
+    <section id="view-history" class="view">
       <div class="section-header">
-        <span class="section-title">Meals</span>
-        <span class="section-count" id="meals-count">0 meals</span>
+        <span class="section-title">History</span>
       </div>
-      <ul id="meals-list" class="meals-list"></ul>
+      <ul id="history-list" class="meals-list"></ul>
     </section>
 
-    <section class="add-card">
-      <form id="meal-form" class="add-form">
-        <input
-          type="text"
-          id="meal-name"
-          placeholder="Meal name"
-          required
-        />
-        <div class="row-inputs">
-          <input
-            type="number"
-            id="meal-calories"
-            placeholder="Calories"
-            min="0"
-            required
-          />
-          <input
-            type="number"
-            id="meal-protein"
-            placeholder="Protein (g)"
-            min="0"
-            step="0.1"
-            required
-          />
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <div class="settings-card">
+        <div class="section-header">
+          <span class="section-title">Settings</span>
         </div>
-        <button type="submit" class="add-btn">Add</button>
-      </form>
+        <div class="settings-list">
+          <div class="settings-item">
+            <span class="settings-label">Daily calorie goal</span>
+            <input type="number" id="goal-calories" placeholder="2000" min="0" />
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">Daily protein goal</span>
+            <input type="number" id="goal-protein" placeholder="150" min="0" step="0.1" />
+          </div>
+          <div class="settings-item">
+            <button type="button" class="add-btn" id="save-goals">Save goals</button>
+          </div>
+          <div class="settings-item">
+            <button type="button" class="add-btn" id="reset-data" style="background:#ff3b30;">Reset all data</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <nav class="tab-bar">
-      <a class="tab active" href="#">
+      <a class="tab active" data-view="view-today">
         <span class="tab-icon">⚡</span>
         <span class="tab-label">Today</span>
       </a>
-      <a class="tab" href="#">
+      <a class="tab" data-view="view-history">
         <span class="tab-icon">📊</span>
         <span class="tab-label">History</span>
       </a>
-      <a class="tab" href="#">
+      <a class="tab" data-view="view-settings">
         <span class="tab-icon">⚙️</span>
         <span class="tab-label">Settings</span>
       </a>
