@@ -43,53 +43,51 @@ html, body {
 /* ---------- Rings ---------- */
 
 .rings {
-  padding: 16px 16px 8px 16px;
+  padding: 10px 12px 4px 12px;
   display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
   background: #000000;
 }
 
 .ring-card {
-  flex: 1 1 calc(50% - 6px);
-  min-width: calc(50% - 6px);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: saturate(180%) blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  gap: 6px;
 }
 
 .ring {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 124px;
+  height: 124px;
 }
 
 .ring-svg {
   width: 100%;
   height: 100%;
   transform: rotate(-90deg);
+  transform-origin: 50% 50%;
 }
 
 .ring-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 10;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 8;
 }
 
 .ring-progress {
   fill: none;
-  stroke-width: 10;
+  stroke-width: 8;
   stroke-linecap: round;
   stroke: #34c759;
-  stroke-dasharray: 440;
-  stroke-dashoffset: 440;
+  stroke-dasharray: 352;
+  stroke-dashoffset: 352;
   transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -104,17 +102,17 @@ html, body {
 }
 
 .ring-value {
-  font-size: 34px;
+  font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.5px;
   line-height: 1;
 }
 
 .ring-unit {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 400;
   color: #8e8e93;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 /* ---------- Meals section ---------- */
@@ -130,7 +128,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 0 4px 0;
+  padding: 16px 0 8px 0;
 }
 
 .section-title {
@@ -148,7 +146,7 @@ html, body {
 .meals-list {
   list-style: none;
   margin: 0;
-  padding: 0 0 16px 0;
+  padding: 0 0 24px 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -159,51 +157,39 @@ html, body {
   backdrop-filter: saturate(180%) blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
 }
 
-.meal-item h3 {
+.meal-info h3 {
   margin: 0;
   font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.4px;
 }
 
+.meal-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .meal-item p {
-  margin: 2px 0 0 0;
+  margin: 0;
   font-size: 13px;
   color: #8e8e93;
 }
 
-.meal-actions {
-  display: flex;
-  gap: 4px;
-}
-
-.meal-actions button {
-  background: none;
-  border: none;
-  color: #ff3b30;
-  font-size: 20px;
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 10px;
-  line-height: 1;
-}
-
-.meal-actions button:hover {
-  background: rgba(255, 59, 48, 0.12);
-}
-
-.empty {
-  text-align: center;
+.meal-time {
+  font-size: 11px;
+  font-weight: 500;
   color: #48484a;
-  font-size: 15px;
-  padding: 40px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 8px;
+  border-radius: 8px;
 }
 
 /* ---------- Add card ---------- */

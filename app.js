@@ -34,7 +34,7 @@ function deleteMeal(id) {
 
 function ringOffset(value, goal) {
   const pct = Math.min(value / goal, 1);
-  return 440 * (1 - pct);
+  return 352 * (1 - pct);
 }
 
 function render() {
@@ -61,12 +61,20 @@ function render() {
   }
 
   for (const meal of meals) {
+    const time = new Date(meal.date).toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
     const li = document.createElement("li");
     li.className = "meal-item";
     li.innerHTML = `
-      <div>
+      <div class="meal-info">
         <h3>${escapeHtml(meal.name)}</h3>
-        <p>${meal.calories} kcal · ${meal.protein.toFixed(1)}g protein</p>
+        <div class="meal-meta">
+          <p>${meal.calories} kcal · ${meal.protein.toFixed(1)}g protein</p>
+          <span class="meal-time">${time}</span>
+        </div>
       </div>
       <div class="meal-actions">
         <button type="button" aria-label="Delete" data-id="${meal.id}">&times;</button>
