@@ -13,9 +13,11 @@ let calorieGoal = Number(localStorage.getItem("calorieGoal")) || DEFAULT_CALORIE
 let proteinGoal = Number(localStorage.getItem("proteinGoal")) || DEFAULT_PROTEIN_GOAL;
 
 let meals = JSON.parse(localStorage.getItem("meals")) || [];
+let mealPresets = JSON.parse(localStorage.getItem("mealPresets")) || {};
 
 function save() {
   localStorage.setItem("meals", JSON.stringify(meals));
+  localStorage.setItem("mealPresets", JSON.stringify(mealPresets));
   render();
 }
 
@@ -29,6 +31,72 @@ function addMeal(name, calories, protein, category) {
     date: new Date().toISOString(),
   });
   save();
+}
+
+function savePreset(name, calories, protein) {
+  mealPresets[name.toLowerCase()] = { name, calories: Number(calories), protein: Number(protein) };
+  save();
+}
+
+function deletePreset(key) {
+  delete mealPresets[key];
+  save();
+}
+
+function applyPreset(name) {
+  const preset = mealPresets[name.toLowerCase()];
+  if (!preset) return;
+  document.getElementById("meal-calories").value = preset.calories;
+  document.getElementById("meal-protein").value = preset.protein;
+}
+
+function renderPresets() {
+  const list = document.getElementById("presets-list");
+  list.innerHTML = "";
+
+  const keys = Object.keys(mealPresets).sort((a, b) => a.localeCompare(b));
+  if (keys.length === 0) {
+    list.innerHTML = '<li class="empty">No presets yet</li>';
+    return;
+  }
+
+  for (const key of keys) {
+    const p = mealPresets[key];
+    const li = document.createElement("li");
+    li.className = "meal-item";
+    li.innerHTML = `
+      <div class="meal-info">
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="meal-meta">
+          <p>${p.calories} kcal · ${p.protein.toFixed(1)}g protein</p>
+        </div>
+      </div>
+      <div class="meal-actions">
+        <button type="button" class="delete-preset" data-key="${escapeHtml(key)}">&times;</button>
+      </div>
+    `;
+    list.appendChild(li);
+  }
+
+  list.querySelectorAll(".delete-preset").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deletePreset(btn.dataset.key.toLowerCase());
+      renderDatalist();
+    });
+  });
+}
+
+function renderDatalist() {
+  const datalist = document.getElementById("meal-name-options");
+  datalist.innerHTML = "";
+  for (const key of Object.keys(mealPresets).sort((a, b) => a.localeCompare(b))) {
+    const p = mealPresets[key];
+    const option = document.createElement("option");
+    option.value = p.name;
+    option.dataset.calories = p.calories;
+    option.dataset.protein = p.protein;
+    datalist.appendChild(option);
+  }
 }
 
 function deleteMeal(id) {
@@ -100,6 +168,7 @@ function render() {
   }
 
   renderHistory();
+  renderPresets();
 
   mealsList.querySelectorAll("[data-id]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -167,6 +236,7 @@ function showView(viewId) {
   if (viewId === "view-settings") {
     document.getElementById("goal-calories").value = calorieGoal;
     document.getElementById("goal-protein").value = proteinGoal;
+    renderDatalist();
   }
 }
 
@@ -175,6 +245,10 @@ document.querySelectorAll(".tab").forEach((tab) => {
     e.preventDefault();
     showView(tab.dataset.view);
   });
+});
+
+document.getElementById("meal-name").addEventListener("input", (e) => {
+  applyPreset(e.target.value.trim());
 });
 
 form.addEventListener("submit", (e) => {
@@ -187,6 +261,7 @@ form.addEventListener("submit", (e) => {
   if (!name || calories === "" || protein === "") return;
 
   addMeal(name, calories, protein, category);
+  savePreset(name, calories, protein);
   form.reset();
 });
 

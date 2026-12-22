@@ -61,8 +61,10 @@
             type="text"
             id="meal-name"
             placeholder="Meal name"
+            list="meal-name-options"
             required
           />
+          <datalist id="meal-name-options"></datalist>
           <div class="row-inputs">
             <input
               type="number"
@@ -119,6 +121,10 @@
           </div>
           <div class="settings-item">
             <button type="button" class="add-btn" id="reset-data" style="background:#ff3b30;">Reset all data</button>
+          </div>
+          <div class="settings-item">
+            <span class="settings-label">Meal presets</span>
+            <ul id="presets-list" class="presets-list"></ul>
           </div>
         </div>
       </div>
