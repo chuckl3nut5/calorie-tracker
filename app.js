@@ -91,13 +91,12 @@ function deleteMeal(id) {
   save();
 }
 
-function saveWeightEntry(weight, date, heightRaw, workDays, workHours) {
+function saveWeightEntry(weight, date, heightRaw, workHours) {
   weightEntries.unshift({
     id: Date.now(),
     date,
     weight: Number(weight),
     height: parseHeight(heightRaw),
-    workDays: workDays ? Number(workDays) : null,
     workHours: workHours ? Number(workHours) : null,
     unit: weightUnit,
   });
@@ -213,7 +212,7 @@ function renderWeight() {
       li.className = "weight-item";
       const w = entryDisplayWeight(e).toFixed(1);
       const h = e.height ? ` · ${formatHeight(e.height, e.unit || "lbs")}` : "";
-      const work = e.workDays && e.workHours ? ` · ${e.workDays}d/${e.workHours}h` : "";
+      const work = e.workHours ? ` · ${e.workHours}h worked` : "";
       li.innerHTML = `
         <div class="weight-info">
           <div class="weight-value">${w} ${displayUnitLabel()}</div>
@@ -530,12 +529,11 @@ weightForm.addEventListener("submit", (e) => {
   const weight = document.getElementById("weight-value").value;
   const date = document.getElementById("weight-date").value;
   const height = document.getElementById("weight-height").value;
-  const workDays = document.getElementById("weight-work-days").value;
   const workHours = document.getElementById("weight-work-hours").value;
 
   if (!weight || !date) return;
 
-  saveWeightEntry(weight, date, height, workDays, workHours);
+  saveWeightEntry(weight, date, height, workHours);
   weightForm.reset();
   document.getElementById("weight-date").value = new Date().toISOString().split("T")[0];
 });
